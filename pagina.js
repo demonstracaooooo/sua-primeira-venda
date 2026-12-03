@@ -240,3 +240,68 @@ prepararVideos();
 prepararComprovacoes();
 atualizarControles();
 atualizarRolagem();
+
+
+function prepararCarrosselResultados() {
+  const secao = document.querySelector('#resultados');
+  if (!secao) return;
+  const pista = secao.querySelector('#carrossel-resultados');
+  const controles = secao.querySelector('.resultados-controles');
+  const rotacao = secao.querySelector('[data-rotacao]');
+  let rodando = !movimento.matches && 'IntersectionObserver' in window;
+  let visivel = false;
+  let cursorDentro = false;
+  let gesto = false;
+  controles.hidden = false;
+
+  function mover(direcao) {
+    const maximo = pista.scrollWidth - pista.clientWidth;
+    if (maximo <= 0) return;
+    const passo = pista.firstElementChild.getBoundingClientRect().width + 14;
+    const inicio = pista.scrollLeft;
+    let destino = inicio + passo * direcao;
+    if (direcao > 0 && inicio >= maximo - 2) destino = 0;
+    if (direcao < 0 && inicio <= 2) destino = maximo;
+    pista.scrollTo({ left: destino, behavior: movimento.matches ? 'auto' : 'smooth' });
+  }
+
+  function atualizarRotacao() {
+    rotacao.textContent = rodando ? 'Pausar' : 'Reproduzir';
+    rotacao.setAttribute('aria-label', rodando ? 'Pausar movimento dos resultados' : 'Reproduzir movimento dos resultados');
+  }
+
+  controles.querySelectorAll('[data-resultado]').forEach((botao) => {
+    botao.addEventListener('click', () => mover(Number(botao.dataset.resultado)));
+  });
+  rotacao.addEventListener('click', () => {
+    rodando = !rodando;
+    atualizarRotacao();
+  });
+  pista.addEventListener('pointerenter', (evento) => { cursorDentro = evento.pointerType === 'mouse'; });
+  pista.addEventListener('pointerleave', () => { cursorDentro = false; });
+  pista.addEventListener('pointerdown', () => { gesto = true; });
+  for (const evento of ['pointerup', 'pointercancel']) {
+    window.addEventListener(evento, () => { gesto = false; });
+  }
+  movimento.addEventListener?.('change', () => {
+    if (movimento.matches) {
+      rodando = false;
+      atualizarRotacao();
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entrada]) => {
+      visivel = entrada.isIntersecting;
+    }, { threshold: .35 }).observe(pista);
+    setInterval(() => {
+      const focoManual = pista.contains(document.activeElement) ||
+        (controles.contains(document.activeElement) && document.activeElement !== rotacao);
+      if (rodando && visivel && !cursorDentro && !gesto && !focoManual && !document.hidden) mover(1);
+    }, 5000);
+  } else {
+    rotacao.hidden = true;
+  }
+  atualizarRotacao();
+}
+
+prepararCarrosselResultados();
