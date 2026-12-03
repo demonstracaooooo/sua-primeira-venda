@@ -277,3 +277,5 @@ footer { background:#090f0c }
   .final { display:flex; flex-direction:column; padding:0 0 55px }
   .final .foto-final { position:static; width:100%; height:auto; aspect-ratio:1.9; object-fit:cover; mask-image:none; margin-bottom:32px }
 }
+
+@media(max-width:360px){.oferta-grid{grid-template-columns:minmax(0,1fr)}.preco-card .botao{white-space:normal;padding-inline:10px}.preco-card{padding:18px}}
