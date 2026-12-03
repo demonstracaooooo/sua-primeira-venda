@@ -246,3 +246,5 @@ footer { background:#090f0c }
   .resultados-intro { margin-bottom: 22px }
   .resultados-carrossel { grid-auto-columns: min(86%, 320px) }
 }
+
+.abrir-print{width:100%;padding:0;border:0;background:#080d0a;cursor:zoom-in}.abrir-print img{width:100%;height:clamp(260px,35vw,430px);object-fit:contain}#print-ampliado{max-width:96vw;background:#09110c;color:white;border:1px solid #345541;padding:10px}#print-ampliado::backdrop{background:#000d}#print-ampliado img{max-height:80vh;max-width:88vw;object-fit:contain;margin:auto}#print-ampliado button{display:block;margin:0 0 8px auto;background:#183924;border:0;padding:8px 16px}

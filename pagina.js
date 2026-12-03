@@ -305,3 +305,12 @@ function prepararCarrosselResultados() {
 }
 
 prepararCarrosselResultados();
+
+const ampliacao = document.querySelector('#print-ampliado');
+document.querySelectorAll('.abrir-print').forEach((botao) => {
+  botao.addEventListener('click', () => {
+    ampliacao.querySelector('img').src = botao.querySelector('img').src;
+    ampliacao.showModal();
+  });
+});
+ampliacao.querySelector('button').addEventListener('click', () => ampliacao.close());
