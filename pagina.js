@@ -2,7 +2,6 @@
 
 const configuracao = globalThis.ofertaSPV;
 const movimento = matchMedia('(prefers-reduced-motion: reduce)');
-const carrossel = document.querySelector('#carrossel');
 const faixa = document.querySelector('.compra-fixa');
 const progresso = document.querySelector('.progresso');
 
@@ -72,53 +71,6 @@ function configurarOferta() {
   }
 }
 
-function prepararVideos() {
-  if (!configuracao) return;
-  const observarVideo = 'IntersectionObserver' in window && new IntersectionObserver((entradas) => {
-    for (const { target, isIntersecting, intersectionRatio } of entradas) {
-      if (!isIntersecting || intersectionRatio < .7) {
-        target.pause();
-      } else if (!movimento.matches && target.muted) {
-        target.play().catch(() => {});
-      }
-    }
-  }, { threshold: [.7] });
-
-  carrossel.querySelectorAll('.video-card').forEach((item, indice) => {
-    const dados = configuracao.videos[indice];
-    if (!dados) return;
-    if (dados.titulo) item.querySelector('h3').textContent = dados.titulo;
-    const arquivo = caminhoLocal(dados.arquivo);
-    if (!arquivo) return;
-    const video = criar('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.muted = true;
-    video.preload = 'none';
-    video.src = arquivo;
-    video.setAttribute('aria-label', dados.titulo);
-    const capa = caminhoLocal(dados.capa);
-    if (capa) video.poster = capa;
-    const legendas = caminhoLocal(dados.legendas);
-    if (legendas) {
-      const faixaLegenda = criar('track');
-      faixaLegenda.kind = 'captions';
-      faixaLegenda.srclang = 'pt-BR';
-      faixaLegenda.label = 'Português';
-      faixaLegenda.src = legendas;
-      video.append(faixaLegenda);
-    }
-    const legenda = item.querySelector('.video-texto p');
-    legenda.textContent = dados.origem ? 'Origem: ' + dados.origem : '';
-    video.addEventListener('error', () => {
-      video.remove();
-      legenda.textContent = 'Vídeo ainda indisponível';
-    });
-    item.querySelector('.capa').append(video);
-    observarVideo && observarVideo.observe(video);
-  });
-}
-
 function prepararComprovacoes() {
   if (!configuracao) return;
   const grupo = document.querySelector('#comprovacoes');
@@ -162,32 +114,6 @@ botoesFluxo.forEach((botao, indice) => botao.addEventListener('click', () => {
   botoesFluxo.forEach((alvo) => alvo.setAttribute('aria-pressed', String(alvo === botao)));
   document.querySelector('#fluxo-detalhe').textContent = etapas[indice];
 }));
-
-const controles = [...document.querySelectorAll('[data-direcao]')];
-function atualizarControles() {
-  controles[0].disabled = carrossel.scrollLeft <= 2;
-  controles[1].disabled = carrossel.scrollLeft + carrossel.clientWidth >= carrossel.scrollWidth - 2;
-}
-controles.forEach((botao) => botao.addEventListener('click', () => {
-  const passo = carrossel.firstElementChild.getBoundingClientRect().width + 14;
-  carrossel.scrollBy({ left: passo * Number(botao.dataset.direcao), behavior: movimento.matches ? 'auto' : 'smooth' });
-}));
-carrossel.addEventListener('scroll', atualizarControles, { passive: true });
-addEventListener('resize', atualizarControles);
-let arrasto;
-carrossel.addEventListener('pointerdown', (evento) => {
-  if (evento.pointerType !== 'mouse' || evento.button !== 0 || evento.target.closest('video, a, button')) return;
-  arrasto = { x: evento.clientX, inicio: carrossel.scrollLeft };
-  carrossel.setPointerCapture(evento.pointerId);
-  carrossel.classList.add('arrastando');
-});
-carrossel.addEventListener('pointermove', (evento) => {
-  if (arrasto) carrossel.scrollLeft = arrasto.inicio - (evento.clientX - arrasto.x);
-});
-carrossel.addEventListener('lostpointercapture', () => {
-  arrasto = undefined;
-  carrossel.classList.remove('arrastando');
-});
 
 const hero = document.querySelector('.hero');
 const final = document.querySelector('.final');
@@ -236,9 +162,9 @@ if (matchMedia('(pointer:fine)').matches) {
 }
 
 configurarOferta();
-prepararVideos();
+
 prepararComprovacoes();
-atualizarControles();
+
 atualizarRolagem();
 
 

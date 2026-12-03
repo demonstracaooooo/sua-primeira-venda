@@ -142,7 +142,7 @@ details[open] summary::after { content:"−" }
 details p { color:var(--suave); padding:0 24px 19px 5px; animation:abrir .24s ease-out }
 @keyframes abrir { from {opacity:.5;transform:translateY(-4px)} }
 .final { text-align:center; position:relative; isolation:isolate; overflow:hidden; border-block:1px solid var(--borda); background:#0c1c12; padding-block:clamp(75px,12vw,155px) }
-.final::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#07140ee6,#08181093,#07140ee6),url("final.webp") center/cover }
+.final::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,#153b29,#09150f 72%) }
 .final h2 { margin:0 auto 29px; max-width:18ch }
 footer { background:#090f0c }
 .rodape { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; padding-block:31px }
@@ -248,3 +248,20 @@ footer { background:#090f0c }
 }
 
 .abrir-print{width:100%;padding:0;border:0;background:#080d0a;cursor:zoom-in}.abrir-print img{width:100%;height:clamp(260px,35vw,430px);object-fit:contain}#print-ampliado{max-width:96vw;background:#09110c;color:white;border:1px solid #345541;padding:10px}#print-ampliado::backdrop{background:#000d}#print-ampliado img{max-height:80vh;max-width:88vw;object-fit:contain;margin:auto}#print-ampliado button{display:block;margin:0 0 8px auto;background:#183924;border:0;padding:8px 16px}
+
+:root { --editorial: "Baskervville", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif }
+.hero h1, h2 { font-family: var(--editorial); font-weight: 400; letter-spacing: -.048em; line-height: 1.07 }
+.hero h1 { font-size: clamp(3.1rem, 5.5vw, 5.4rem) }
+.hero .destaque, h2 em { font-style: italic; color: #a8efbd }
+.mascara { overflow: visible }
+.capsula { border: 0; border-radius: 0; background: none; padding-inline: 0 }
+.capsula span { width: 34px; height: 2px; border-radius: 0; box-shadow: none }
+.rotulo { font-family: "Courier New", monospace; letter-spacing: .095em }
+.trilha h3, .resultado h3, .video-texto h3 { font-family: var(--editorial); font-weight: 500; font-size: 1.6rem; letter-spacing: -.026em }
+.preco { font-family: var(--editorial); font-weight: 400; font-variant-numeric: lining-nums }
+@media(max-width:680px) { .hero h1 { font-size:clamp(2.45rem,10vw,4rem) } }
+
+
+.final { text-align:left }
+.final h2 { margin-inline:0 }
+.final .limite { border-left:2px solid var(--verde); padding-left:clamp(16px,3vw,40px) }
