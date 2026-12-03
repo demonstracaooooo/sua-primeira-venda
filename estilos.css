@@ -265,3 +265,15 @@ footer { background:#090f0c }
 .final { text-align:left }
 .final h2 { margin-inline:0 }
 .final .limite { border-left:2px solid var(--verde); padding-left:clamp(16px,3vw,40px) }
+
+.produto-grid { grid-template-columns: 1.5fr 1fr; gap: clamp(28px,4vw,64px) }
+.equipamentos img { aspect-ratio: 1.22; object-fit: cover }
+.final .foto-final { position:absolute; inset:0 0 0 auto; width:64%; height:100%; object-fit:cover; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 37%) }
+.final .limite h2 { max-width:11ch }
+@media(max-width:680px) {
+  .produto-grid { grid-template-columns:1fr }
+  .equipamentos { width:calc(100% + 38px); margin-inline:-19px; border-radius:0 }
+  .equipamentos img { aspect-ratio:1.35 }
+  .final { display:flex; flex-direction:column; padding:0 0 55px }
+  .final .foto-final { position:static; width:100%; height:auto; aspect-ratio:1.9; object-fit:cover; mask-image:none; margin-bottom:32px }
+}
